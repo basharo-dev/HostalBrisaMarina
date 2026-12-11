@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class ReservaIndividual extends Reserva {
 
-    public static final String TIPO = "individual";
+    public static final String TIPO = "Individual";
     public static final double TARIFA_NOCHE = 20000;
     public static final double EXTRA_CAMA_PLAZA_MEDIA = 3000;
 
@@ -26,10 +26,14 @@ public class ReservaIndividual extends Reserva {
         return tipoCama;
     }
     public void setTipoCama(String tipoCama) {
-        if (tipoCama == null || (!tipoCama.equals("1 plaza") && !tipoCama.equals("1.5 plza"))) {
-            throw new IllegalArgumentException("El tipo de cama debe ser '1 plaza' o '1.5 plaza'");
+        if (tipoCama == null) {
+            throw new IllegalArgumentException("El tipo de cama debe ser '1 plaza' o '1.5 plazas'");
         }
-        this.tipoCama = tipoCama;
+        String normalizado = tipoCama.trim().replace(",", ".");
+        if (!normalizado.equals("1 plaza") && !normalizado.equals("1.5 plazas")) {
+            throw new IllegalArgumentException("El tipo de cama debe ser '1 plaza' o '1.5 plazas'");
+        }
+        this.tipoCama = normalizado;
     }
     public boolean isEscritorio() {
         return escritorio;

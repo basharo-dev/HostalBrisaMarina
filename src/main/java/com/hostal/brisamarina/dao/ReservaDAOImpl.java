@@ -68,7 +68,7 @@ public class ReservaDAOImpl implements ReservaDAO {
             asignarDatos(ps, reserva, 2);
             int filas = ps.executeUpdate();
             if (filas == 0) {
-                throw new PersistenciaException("No se pudo registrar la reserva en la base de datos.");
+                throw new PersistenciaException("No se pudo registrar la reserva en la base de datos");
             }
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo registrar la reserva (verifique que el código no exista).", e);
@@ -121,19 +121,21 @@ public class ReservaDAOImpl implements ReservaDAO {
         String estado = rs.getString("estado");
         boolean aplicarDescuento = rs.getInt("total_reservas") >= 3;
 
-        if (ReservaIndividual.TIPO.equals(tipo)) {
+        String tipoLimpio = tipo == null ? "" : tipo.trim();
+
+        if (ReservaIndividual.TIPO.equalsIgnoreCase(tipoLimpio)) {
             return new ReservaIndividual(
                     codigo, fechaIngreso, noches, cantidadHuespedes, estado, huesped, aplicarDescuento,
                     rs.getString("tipo_cama"),
                     rs.getBoolean("escritorio")
             );
-        } else if (ReservaDoble.TIPO.equals(tipo)) {
+        } else if (ReservaDoble.TIPO.equalsIgnoreCase(tipoLimpio)) {
             return new ReservaDoble(
                     codigo, fechaIngreso, noches, cantidadHuespedes, estado, huesped, aplicarDescuento,
                     rs.getString("configuracion_camas"),
                     rs.getString("vista")
             );
-        } else if (ReservaSuite.TIPO.equals(tipo)) {
+        } else if (ReservaSuite.TIPO.equalsIgnoreCase(tipoLimpio)) {
             return new ReservaSuite(
                     codigo, fechaIngreso, noches, cantidadHuespedes, estado, huesped, aplicarDescuento,
                     rs.getBoolean("jacuzzi"),

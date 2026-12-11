@@ -6,7 +6,7 @@ public abstract class Reserva {
 
     public static final int NOCHES_MIN = 1;
     public static final int NOCHES_MAX = 30;
-    public static final int HUESPEDES_MIN = 2;
+    public static final int HUESPEDES_MIN = 1;
     private static final int HUESPEDES_MAX = 4;
 
     private String codigo;
@@ -26,7 +26,7 @@ public abstract class Reserva {
         setNoches(noches);
         setCantidadHuespedes(cantidadHuespedes);
         setHuesped(huesped);
-        this.estado = "Confirmado";
+        this.estado = "Confirmada";
         this.aplicarDescuento = false;
     }
 
@@ -39,6 +39,7 @@ public abstract class Reserva {
         setNoches(noches);
         setCantidadHuespedes(cantidadHuespedes);
         setHuesped(huesped);
+        setEstado(estado);
         this.aplicarDescuento = aplicarDescuento;
     }
 
@@ -70,7 +71,7 @@ public abstract class Reserva {
         return cantidadHuespedes;
     }
     public void setCantidadHuespedes(int cantidadHuespedes) {
-        if (cantidadHuespedes < HUESPEDES_MIN || cantidadHuespedes > HUESPEDES_MAX) {
+        if (cantidadHuespedes < 1 || cantidadHuespedes > 4) {
             throw new IllegalArgumentException("Los huespedes deben estar entre " + HUESPEDES_MIN + "y" + HUESPEDES_MAX);
         }
         this.cantidadHuespedes = cantidadHuespedes;
@@ -80,13 +81,20 @@ public abstract class Reserva {
     }
     public void setEstado(String estado) {
         if (estado == null || estado.isBlank()) {
-            throw new IllegalArgumentException("El estado no puede estar vacio ");
+            throw new IllegalArgumentException("El estado de la reserva no puede estar vacío.");
         }
         String valor = estado.trim();
-        if (!valor .equals("Confirmado") && !valor.equals("chack<-in") && !valor.equals("confirmado") && !valor.equals("Facturado")) {
-            throw new IllegalArgumentException("Estado no valido. Debe ser Confirmado, Check-in, Check out o Facturado");
+        if (valor.equalsIgnoreCase("Confirmada") || valor.equalsIgnoreCase("Confirmado")) {
+            this.estado = "Confirmada";
+        } else if (valor.equalsIgnoreCase("Check-in")) {
+            this.estado = "Check-in";
+        } else if (valor.equalsIgnoreCase("Check-out") || valor.equalsIgnoreCase("Check out")) {
+            this.estado = "Check-out";
+        } else if (valor.equalsIgnoreCase("Facturada") || valor.equalsIgnoreCase("Facturado")) {
+            this.estado = "Facturada";
+        } else {
+            throw new IllegalArgumentException("Estado no válido. Debe ser Confirmada, Check-in, Check-out o Facturada.");
         }
-        this.estado = valor;
     }
     public Huesped getHuesped() {
         return huesped;

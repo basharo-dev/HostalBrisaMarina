@@ -32,7 +32,7 @@ public class ReservaDoble  extends  Reserva implements ConServicioPremium{
             throw new IllegalArgumentException("La configuracion debe ser 'Matrimonial' o 'Dos individuales");
         }
         String valor = configuracionCamas.trim();
-        if (!valor.equals("Matrimonial") && !valor.equals("Dos individuales")) {
+        if (!valor.equalsIgnoreCase("Matrimonial") && !valor.equalsIgnoreCase("Dos individuales")) {
             throw new IllegalArgumentException("Las camas deben ser 'Matrimonial' o 'Dos individuales'");
         }
         this.configuracionCamas = valor;
@@ -45,7 +45,7 @@ public class ReservaDoble  extends  Reserva implements ConServicioPremium{
             throw new IllegalArgumentException("El tipo de vista no puede estas vacio");
         }
         String valor = vista.trim();
-        if (!valor.equals("Mar") && !valor.equals("Jardin")) {
+        if (!valor.equalsIgnoreCase("Mar") && !valor.equalsIgnoreCase("Jardin") && !valor.equalsIgnoreCase("Jardín")) {
             throw new IllegalArgumentException("La vista debe ser 'Mar' o 'jardin'");
         }
         this.vista = valor;
