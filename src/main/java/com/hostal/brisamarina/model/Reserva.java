@@ -17,7 +17,7 @@ public abstract class Reserva {
     private Huesped huesped;
     private boolean aplicarDescuento;
 
-    protected Reserva(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, Huesped huesped) throws IllegalAccessException {
+    protected Reserva(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, Huesped huesped) throws IllegalArgumentException {
         if (codigo == null || !codigo.trim().matches("RSV[0-9]{6}")) {
             throw new IllegalArgumentException("El codigp debe tener un formato RSV seguido de 6 digitos");
         }
@@ -30,7 +30,7 @@ public abstract class Reserva {
         this.aplicarDescuento = false;
     }
 
-    protected Reserva(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, String estado, Huesped huesped, boolean aplicarDescuento) throws IllegalAccessException {
+    protected Reserva(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, String estado, Huesped huesped, boolean aplicarDescuento) throws IllegalArgumentException {
         if (codigo == null || !codigo.trim().matches("RSV[0-9]{6}")) {
             throw new IllegalArgumentException("El codigp debe tener un formato RSV seguido de 6 digitos");
         }

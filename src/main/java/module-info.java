@@ -5,5 +5,6 @@ module com.hostal.brisamarina {
     requires mysql.connector.j;
 
     opens com.hostal.brisamarina to javafx.fxml;
+    opens com.hostal.brisamarina.controller to javafx.fxml;
     exports com.hostal.brisamarina;
 }

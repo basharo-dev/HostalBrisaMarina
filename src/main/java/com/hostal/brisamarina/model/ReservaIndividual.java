@@ -11,13 +11,13 @@ public class ReservaIndividual extends Reserva {
     private String tipoCama;
     private boolean escritorio;
 
-    public ReservaIndividual(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, Huesped huesped, String tipoCama, boolean escritorio) throws IllegalAccessException {
+    public ReservaIndividual(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, Huesped huesped, String tipoCama, boolean escritorio) throws IllegalArgumentException {
         super(codigo, fechaIngreso, noches, cantidadHuespedes, huesped);
         setTipoCama(tipoCama);
         this.escritorio = escritorio;
     }
 
-    public ReservaIndividual(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, String estado, Huesped huesped, boolean aplicarDescuento, String tipoCama, boolean escritorio) throws IllegalAccessException {
+    public ReservaIndividual(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, String estado, Huesped huesped, boolean aplicarDescuento, String tipoCama, boolean escritorio) throws IllegalArgumentException {
         super(codigo, fechaIngreso, noches, cantidadHuespedes, estado, huesped, aplicarDescuento);
         setTipoCama(tipoCama);
         this.escritorio = escritorio;

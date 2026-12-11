@@ -1,8 +1,4 @@
-package com.hostal.brisamarina;
-
-import com.hostal.brisamarina.model.ConServicioPremium;
-import com.hostal.brisamarina.model.Huesped;
-import com.hostal.brisamarina.model.Reserva;
+package com.hostal.brisamarina.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -18,13 +14,13 @@ public class ReservaSuite extends Reserva implements ConServicioPremium {
     private boolean jacuzzi;
     private boolean desayunoHabitacion;
 
-    public ReservaSuite(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, Huesped huesped, boolean jacuzzi, boolean desayunoHabitacion) throws IllegalAccessException {
+    public ReservaSuite(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, Huesped huesped, boolean jacuzzi, boolean desayunoHabitacion) throws IllegalArgumentException {
         super(codigo, fechaIngreso, noches, cantidadHuespedes, huesped);
         this.jacuzzi = jacuzzi;
         this.desayunoHabitacion = desayunoHabitacion;
     }
 
-    public ReservaSuite(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, String estado, Huesped huesped, boolean aplicarDescuento, boolean jacuzzi, boolean desayunoHabitacion) throws IllegalAccessException {
+    public ReservaSuite(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, String estado, Huesped huesped, boolean aplicarDescuento, boolean jacuzzi, boolean desayunoHabitacion) throws IllegalArgumentException {
         super(codigo, fechaIngreso, noches, cantidadHuespedes, estado, huesped, aplicarDescuento);
         this.jacuzzi = jacuzzi;
         this.desayunoHabitacion = desayunoHabitacion;

@@ -13,13 +13,13 @@ public class ReservaDoble  extends  Reserva implements ConServicioPremium{
     private String configuracionCamas;
     private String vista;
 
-    public ReservaDoble(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, Huesped huesped, String configuracionCamas, String vista) throws IllegalAccessException {
+    public ReservaDoble(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, Huesped huesped, String configuracionCamas, String vista) throws IllegalArgumentException {
         super(codigo, fechaIngreso, noches, cantidadHuespedes, huesped);
         setConfiguracionCamas(configuracionCamas);
         setVista(vista);
     }
 
-    public ReservaDoble(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, String estado, Huesped huesped, boolean aplicarDescuento, String configuracionCamas, String vista) throws IllegalAccessException {
+    public ReservaDoble(String codigo, LocalDate fechaIngreso, int noches, int cantidadHuespedes, String estado, Huesped huesped, boolean aplicarDescuento, String configuracionCamas, String vista) throws IllegalArgumentException {
         super(codigo, fechaIngreso, noches, cantidadHuespedes, estado, huesped, aplicarDescuento);
         setConfiguracionCamas(configuracionCamas);
         setVista(vista);
