@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" stylesheets="@estilos.css" prefWidth="560"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hostal.brisamarina.controller.FormularioController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" text="Registrar Nueva Reserva" styleClass="titulo-principal"/>
+
+    <!-- Bloque 1: Huésped Titular -->
+    <VBox spacing="8" styleClass="panel-tarjeta">
+        <Label text="1. Huésped Titular" styleClass="subtitulo-seccion"/>
+        <HBox spacing="8">
+            <ComboBox fx:id="cbHuesped" promptText="Seleccionar huésped existente..." maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button text="Nuevo huésped" onAction="#onLimpiarHuesped" styleClass="boton-secundario"/>
+        </HBox>
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Documento:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtDocHuesped" promptText="Ej: 18.456.789-2 o P9048271" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Nombre completo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNombreHuesped" promptText="Nombre y apellido" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Correo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCorreoHuesped" promptText="correo@ejemplo.cl" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Bloque 2: Datos de la Reserva -->
+    <VBox spacing="8" styleClass="panel-tarjeta">
+        <Label text="2. Datos de la Reserva" styleClass="subtitulo-seccion"/>
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="110"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCodigo" promptText="RSV000006" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Tipo habitación:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cbTipo" promptText="Seleccione..." maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Fecha ingreso:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="dpFechaIngreso" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Noches (1-30):" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtNoches" promptText="Ej: 3" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Huéspedes (1-4):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtHuespedes" promptText="Ej: 2" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Estado:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Atributos propios según tipo (RF6) -->
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Individual:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbTipoCama" promptText="Tipo de cama" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <CheckBox fx:id="chkEscritorio" text="Incluye escritorio" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+            <Label text="Doble:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbConfigCamas" promptText="Configuración camas" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <ComboBox fx:id="cbVista" promptText="Vista habitación" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+            <Label text="Suite:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <CheckBox fx:id="chkJacuzzi" text="Jacuzzi privado" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <CheckBox fx:id="chkDesayuno" text="Desayuno en habitación" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        </GridPane>
+    </VBox>
+
+    <Label fx:id="lblMensajeForm" maxWidth="Infinity" text="Complete los datos y presione Guardar." styleClass="mensaje-info"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" styleClass="boton-secundario"/>
+        <Button fx:id="btnGuardar" text="Guardar reserva" onAction="#onGuardar" styleClass="boton-primario"/>
+    </HBox>
+</VBox>

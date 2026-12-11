@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" stylesheets="@estilos.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hostal.brisamarina.controller.MainController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Hostal Brisa Marina — Gestión de Reservas" styleClass="titulo-principal"/>
+
+    <!-- Barra superior: Acciones CRUD y Filtros (RF3 + Variante I3) -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="panel-tarjeta">
+        <Button text="+ Nueva reserva" onAction="#onNuevaReserva" styleClass="boton-primario"/>
+        <Button text="Editar seleccionada" onAction="#onEditar" styleClass="boton-secundario"/>
+        <Button text="Eliminar seleccionada" onAction="#onEliminar" styleClass="boton-peligro"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label text="Tipo:"/>
+        <ComboBox fx:id="cbFiltroTipo" prefWidth="125"/>
+        <TextField fx:id="txtBuscar" promptText="Buscar código, huésped o documento..." prefWidth="250"/>
+    </HBox>
+
+    <!-- Tabla principal de Reservas (RF2) -->
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="85"/>
+            <TableColumn fx:id="colHuesped" text="Huésped Titular" prefWidth="205"/>
+            <TableColumn fx:id="colFecha" text="Ingreso" prefWidth="95"/>
+            <TableColumn fx:id="colNoches" text="Noches" prefWidth="60"/>
+            <TableColumn fx:id="colHuespedes" text="Pers." prefWidth="55"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="95"/>
+            <TableColumn fx:id="colDetalle" text="Detalle / Servicios" prefWidth="220"/>
+            <TableColumn fx:id="colDescuento" text="Dcto. R4" prefWidth="80"/>
+            <TableColumn fx:id="colTotal" text="Total Estadía" prefWidth="105"/>
+        </columns>
+    </TableView>
+
+    <!-- Barra de mensajes -->
+    <Label fx:id="lblMensaje" maxWidth="Infinity" text="Listo." styleClass="mensaje-neutro"/>
+</VBox>
